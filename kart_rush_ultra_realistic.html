@@ -59,9 +59,9 @@ button{pointer-events:auto;border:1px solid #ffffff22;border-radius:11px;padding
 <div id="netPanel"><b>🌐 ONLINE MULTIPLAYER</b><div id="netStatus">Host a room or join a friend's room code.</div><button id="hostBtn" type="button">CREATE ONLINE ROOM</button><div id="roomLine" style="display:none;font-size:12px">ROOM CODE: <span id="roomCode"></span></div><input id="joinCode" placeholder="Enter friend's room code" maxlength="80"><button id="joinBtn" type="button" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">JOIN ROOM</button></div><button id="garageBtn" type="button">🛠 KART GARAGE · 0/36 UNLOCKED</button><button id="startBtn">START RACE →</button><p style="font-size:11px">Keyboard and touchscreen controls supported.</p></div></div>
 <div class="overlay" id="finish" style="display:none"><div class="card"><div class="logo">RACE <em>COMPLETE</em></div><div class="sub">CHECKERED FLAG</div><h2 id="result"></h2><p id="summary"></p><button id="again">RACE AGAIN →</button><button id="menu" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">MAIN MENU</button></div></div>
 <div id="garage"><div class="garageCard"><div class="garageHead"><div><h2 style="margin:0">🏁 KART GARAGE</h2><small id="garageStats">0 coins · 1/36 available</small></div><button id="closeGarage" type="button">CLOSE ✕</button></div><p style="color:#c2ced8">Race to earn coins, then unlock and select your kart. Your collection is saved on this device.</p><div class="kartGrid" id="kartGrid"></div></div></div>
-<script>
-(()=>{
-const c=document.getElementById('c'),x=c.getContext('2d');let W,H,D=1;player=traffic{
+
+
+
 const c=document.getElementById('c'),x=c.getContext('2d');let W,H,D=1;
 const kartNames=['Starter','Comet','Blaze','Tide','Volt','Phantom','Jungle','Sunrise','Frost','Rogue','Turbo','Nebula','Cobra','Pixel','Meteor','Vortex','Crimson','Arctic','Toxic','Midnight','Solar','Cyclone','Dragon','Stealth','Aurora','Inferno','Glacier','Hyper','Starlight','Thunder','Shadow','Prism','Titan','Galaxy','Champion','Legend'];
 const kartColors=['#d7ff58','#ff4b4b','#3999e8','#27c6a0','#ffd43b','#a77aff','#70c45b','#ff914d','#9de5ff','#ed65a8','#f56c32','#7d6bff','#b83d42','#46d9d1','#e5a33b','#5b7cff','#c82f58','#c8e9f4','#a5d83b','#59647c','#ffcf4a','#34a5c8','#d65b36','#76818f','#a7a4ff','#ff6b35','#b8e2ed','#45e0ff','#f5d76e','#ffb52e','#555b85','#ec70ff','#9ca3af','#8b72ff','#f7f7f7','#d7ff58'];
