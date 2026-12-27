@@ -458,7 +458,14 @@ function drawTrackDetail(){
  let glow=x.createRadialGradient(W*.78,H*.2,2,W*.78,H*.2,Math.min(W,H)*.34);
  glow.addColorStop(0,'#fff8d51a');glow.addColorStop(1,'#fff8d500');
  x.fillStyle=glow;x.fillRect(0,0,W,H*.65);
-}
+function frame(now){
+ let dt=Math.min(.04,(now-last)/1000||0);
+ last=now;
+ update(dt);
+ draw();
+ threeRenderer.render(threeScene,threeCamera);
+ requestAnimationFrame(frame);
+
 function draw(){
  const pal=palettes[trackId];drawSky(pal);scenery();drawRoad();trackBuildings();drawTrackDetail();
  // Fine atmospheric particles, drifting with speed and depth
