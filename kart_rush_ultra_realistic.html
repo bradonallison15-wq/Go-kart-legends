@@ -82,7 +82,15 @@ button{pointer-events:auto;border:1px solid #ffffff22;border-radius:11px;padding
 <div class="overlay" id="start">
 <div class="card">
 <div class="logo">GO KART <em>LEGENDS</em></div>
-<div class="sub">READY TO RACE?</div>
+<div class="sub">READY TO RACE?</div><label>TRACK <select id="track"><option value="0">Grand Prix</option><option value="1">Forest</option><option value="2">Night</option></select></label>
+<label>RIVALS <select id="rivals"><option value="3">3</option><option value="5">5</option><option value="7">7</option></select></label>
+<div id="netPanel">
+<div id="netStatus">Online multiplayer</div>
+<div id="roomLine" style="display:none">Room code: <span id="roomCode"></span></div>
+<input id="joinCode" placeholder="Enter room code">
+<button id="hostBtn">CREATE ROOM</button>
+<button id="joinBtn">JOIN ROOM</button>
+</div>
 <button id="startBtn">START RACE →</button>
 <button id="garageBtn">🛠 KART GARAGE</button>
 </div>
