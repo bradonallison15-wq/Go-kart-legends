@@ -60,7 +60,14 @@ button{pointer-events:auto;border:1px solid #ffffff22;border-radius:11px;padding
 <div class="overlay" id="finish" style="display:none"><div class="card"><div class="logo">RACE <em>COMPLETE</em></div><div class="sub">CHECKERED FLAG</div><h2 id="result"></h2><p id="summary"></p><button id="again">RACE AGAIN →</button><button id="menu" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">MAIN MENU</button></div></div>
 <div id="garage"><div class="garageCard"><div class="garageHead"><div><h2 style="margin:0">🏁 KART GARAGE</h2><small id="garageStats">0 coins · 1/36 available</small></div><button id="closeGarage" type="button">CLOSE ✕</button></div><p style="color:#c2ced8">Race to earn coins, then unlock and select your kart. Your collection is saved on this device.</p><div class="kartGrid" id="kartGrid"></div></div></div>
 <script>
-
+(()=>{
+const $=id=>document.getElementById(id),keys={};
+let peer=null,isHost=false,connections=[],netReady=false,remoteKarts={},sendClock=0;
+let skidMarks=[],dust=[],ambient=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.5,a:.04+Math.random()*.12}));
+const TOTAL_LAPS=10,LAP_LENGTH=260;
+let active=false,paused=false,done=false,trackId=0,t=0,last=0;
+let distance=0,lap=1,roadOffset=0,curve=0,particles=[],shake=0;
+let player={steer:0,speed:0,lateral:0,drift:0,boost:0},traffic=[];
 
 const c=document.getElementById('c'),x=c.getContext('2d');let W,H,D=1;
 const kartNames=['Starter','Comet','Blaze','Tide','Volt','Phantom','Jungle','Sunrise','Frost','Rogue','Turbo','Nebula','Cobra','Pixel','Meteor','Vortex','Crimson','Arctic','Toxic','Midnight','Solar','Cyclone','Dragon','Stealth','Aurora','Inferno','Glacier','Hyper','Starlight','Thunder','Shadow','Prism','Titan','Galaxy','Champion','Legend'];
