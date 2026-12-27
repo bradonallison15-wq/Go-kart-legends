@@ -50,7 +50,14 @@ button{pointer-events:auto;border:1px solid #ffffff22;border-radius:11px;padding
  
 
 
-  
+<div class="overlay" id="start">
+<div class="card">
+<div class="logo">GO KART <em>LEGENDS</em></div>
+<div class="sub">READY TO RACE?</div>
+<button id="startBtn">START RACE →</button>
+<button id="garageBtn">🛠 KART GARAGE</button>
+</div>
+</div>  
 <div class="overlay" id="finish" style="display:none"><div class="card"><div class="logo">RACE <em>COMPLETE</em></div><div class="sub">CHECKERED FLAG</div><h2 id="result"></h2><p id="summary"></p><button id="again">RACE AGAIN →</button><button id="menu" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">MAIN MENU</button></div></div>
 <div id="garage"><div class="garageCard"><div class="garageHead"><div><h2 style="margin:0">🏁 KART GARAGE</h2><small id="garageStats">0 coins · 1/36 available</small></div><button id="closeGarage" type="button">CLOSE ✕</button></div><p style="color:#c2ced8">Race to earn coins, then unlock and select your kart. Your collection is saved on this device.</p><div class="kartGrid" id="kartGrid"></div></div></div>
 <script>
