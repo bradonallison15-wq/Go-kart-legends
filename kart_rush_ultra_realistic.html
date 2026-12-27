@@ -116,7 +116,9 @@ const palettes=[
  {sky1:'#72b9e5',sky2:'#e7c69d',far:'#718b85',grass:'#477c45',road:'#42474a',edge:'#f3eee2',light:'#ffcf8b'},
  {sky1:'#a6c6db',sky2:'#d5d8c8',far:'#536d60',grass:'#28613c',road:'#414747',edge:'#e6e1cf',light:'#e3efc9'},
  {sky1:'#111a3b',sky2:'#754b82',far:'#283b60',grass:'#164b52',road:'#303744',edge:'#65e8ee',light:'#ff71ca'}
-];
+]
+resize();
+addEventListener('resize',resize);
 function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0)}
 
 
