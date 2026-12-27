@@ -483,7 +483,7 @@ function draw(){
  let py=H*.82,px=W/2+player.lateral*W*.25;
  x.save();x.translate(px,py);x.rotate(player.steer*.045 + Math.sin(t*18)*player.speed*.0018);x.translate(-px,-py);
  drawKart(px,py,Math.min(1.25,W/900), kartColors[garage.selected]||'#d7ff58',true);x.restore();
- // speed streaks when moving fast
+// speed streaks when moving fast
  if(player.speed>1.8){x.globalAlpha=clamp((player.speed-1.8)*.12,0,.28);x.strokeStyle='#fff';x.lineWidth=1;for(let i=0;i<14;i++){let sx=Math.random()*W,sy=H*.57+Math.random()*H*.35;x.beginPath();x.moveTo(sx,sy);x.lineTo(sx+(sx<W/2?-1:1)*15,sy+25);x.stroke()}x.globalAlpha=1}
  // tire smoke and dust motes
  dust.forEach(p=>{x.globalAlpha=p.life*.22;x.fillStyle='#c9c4ae';x.beginPath();x.arc(p.x+(Math.random()-.5)*18,p.y,3+p.life*8,0,Math.PI*2);x.fill()});x.globalAlpha=1;
