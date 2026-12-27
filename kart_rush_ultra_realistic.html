@@ -59,7 +59,7 @@ button{pointer-events:auto;border:1px solid #ffffff22;border-radius:11px;padding
 <div id="netPanel"><b>🌐 ONLINE MULTIPLAYER</b><div id="netStatus">Host a room or join a friend's room code.</div><button id="hostBtn" type="button">CREATE ONLINE ROOM</button><div id="roomLine" style="display:none;font-size:12px">ROOM CODE: <span id="roomCode"></span></div><input id="joinCode" placeholder="Enter friend's room code" maxlength="80"><button id="joinBtn" type="button" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">JOIN ROOM</button></div><button id="garageBtn" type="button">🛠 KART GARAGE · 0/36 UNLOCKED</button><button id="startBtn">START RACE →</button><p style="font-size:11px">Keyboard and touchscreen controls supported.</p></div></div>
 <div class="overlay" id="finish" style="display:none"><div class="card"><div class="logo">RACE <em>COMPLETE</em></div><div class="sub">CHECKERED FLAG</div><h2 id="result"></h2><p id="summary"></p><button id="again">RACE AGAIN →</button><button id="menu" style="background:#3b4c5b;color:white;box-shadow:0 4px 0 #202a33">MAIN MENU</button></div></div>
 <div id="garage"><div class="garageCard"><div class="garageHead"><div><h2 style="margin:0">🏁 KART GARAGE</h2><small id="garageStats">0 coins · 1/36 available</small></div><button id="closeGarage" type="button">CLOSE ✕</button></div><p style="color:#c2ced8">Race to earn coins, then unlock and select your kart. Your collection is saved on this device.</p><div class="kartGrid" id="kartGrid"></div></div></div>
-
+(script)
 
 
 const c=document.getElementById('c'),x=c.getContext('2d');let W,H,D=1;
