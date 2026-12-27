@@ -107,14 +107,9 @@ const palettes=[
  {sky1:'#a6c6db',sky2:'#d5d8c8',far:'#536d60',grass:'#28613c',road:'#414747',edge:'#e6e1cf',light:'#e3efc9'},
  {sky1:'#111a3b',sky2:'#754b82',far:'#283b60',grass:'#164b52',road:'#303744',edge:'#65e8ee',light:'#ff71ca'}
 ];
-<label>NUMBER OF RIVALS</label>
-<select id="rivals">
-<option value="3">3 Rivals</option>
-<option value="5">5 Rivals</option>
-<option value="7">7 Rivals</option>
-</select>ze(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0)}
-addEventListener('resize',resize);resize();
-addEventListener('resize',resize);resize();
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0)}
+
+
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;
 function reset(){t=0;distance=0;lap=1;roadOffset=0;curve=0;player={steer:0,speed:0,lateral:0,drift:0,boost:0};traffic=[];let n=+ $('rivals').value;for(let i=0;i<n;i++)traffic.push({z:0.13+i*.13,lane:(i%2?-.42:.42),speed:.54+Math.random()*.17,color:['#ed424e','#3999e8','#ffcf3d','#a77aff','#45c99b','#ff8b42','#eee'][i],phase:Math.random()*8});particles=[];done=false;paused=false}
 function polygon(points,fill,stroke=null,lw=1){x.beginPath();points.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
