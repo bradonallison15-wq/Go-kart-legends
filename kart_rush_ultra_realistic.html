@@ -468,6 +468,7 @@ function draw(){
  // rival karts projected into perspective, farther ones smaller
  traffic.slice().sort((a,b)=>a.z-b.z).forEach(a=>{let depth=a.z*a.z,half=lerp(W*.045,W*.49,depth),cx=W/2+roadCurve(a.z*2.8+roadOffset*.001)*W*.22*depth+curve*W*.1*depth;
   let px=cx+a.lane*half*.78,py=H*.43+depth*H*.63;drawKart(px,py,.18+depth*.82,a.color,false)});
+     
  // online opponents
  Object.values(remoteKarts).forEach(a=>{let z=clamp(a.progress||.35,.04,.95),depth=z*z,half=lerp(W*.045,W*.49,depth),cx=W/2+roadCurve(z*2.8+roadOffset*.001)*W*.22*depth+curve*W*.1*depth;drawKart(cx+(a.lateral||0)*half*.78,H*.43+depth*H*.63,.18+depth*.82,a.color||'#ff66aa',false)});
  // player kart with speed lean and steering
