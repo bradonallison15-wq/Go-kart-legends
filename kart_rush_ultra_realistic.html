@@ -467,7 +467,7 @@ function draw(){
  x.save();for(const m of skidMarks){x.globalAlpha=m.life*.24;x.strokeStyle='#101214';x.lineWidth=m.width;x.beginPath();x.moveTo(m.x1,m.y1);x.lineTo(m.x2,m.y2);x.stroke()}x.restore();
  // rival karts projected into perspective, farther ones smaller
  traffic.slice().sort((a,b)=>a.z-b.z).forEach(a=>{let depth=a.z*a.z,half=lerp(W*.045,W*.49,depth),cx=W/2+roadCurve(a.z*2.8+roadOffset*.001)*W*.22*depth+curve*W*.1*depth;
-  let px=cx+a.lane*half*.78,py=H*.43+depth*H*.63;drawKart(px,py,.18+depth*.82,a.color,false)});
+  let px=cx+a.lane*half*.78,py=H*.43+depth*H*.63;show3DKart('traffic'+traffic.indexOf(a),px,py,.65+depth*.55,a.color)
      
  // online opponents
  Object.values(remoteKarts).forEach(a=>{let z=clamp(a.progress||.35,.04,.95),depth=z*z,half=lerp(W*.045,W*.49,depth),cx=W/2+roadCurve(z*2.8+roadOffset*.001)*W*.22*depth+curve*W*.1*depth;drawKart(cx+(a.lateral||0)*half*.78,H*.43+depth*H*.63,.18+depth*.82,a.color||'#ff66aa',false)});
