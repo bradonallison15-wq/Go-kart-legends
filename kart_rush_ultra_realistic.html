@@ -131,109 +131,114 @@ document.body.appendChild(threeRenderer.domElement);
 threeRenderer.shadowMap.enabled=true;
 threeRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
-const kart3D=[];
-function make3DKart(color){
- const g=new THREE.Group();
- const paint=new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.3});
-     const kart3D=[];
-
-function make3DKart(color){
- const g=new THREE.Group();
- const paint=new THREE.MeshStandardMaterial({color,metalness:.35,roughness:.3});
- const dark=new THREE.MeshStandardMaterial({color:0x171b20});
- const body=new THREE.Mesh(new THREE.BoxGeometry(48,25,9),paint);
- body.position.z=7;
- g.add(body);
- const nose=new THREE.Mesh(new THREE.BoxGeometry(19,13,6),paint);
- nose.position.set(27,0,8);
- g.add(nose);
- const seat=new THREE.Mesh(new THREE.BoxGeometry(15,17,13),dark);
- seat.position.set(-3,0,14);
- g.add(seat);
- const helmet=new THREE.Mesh(new THREE.SphereGeometry(7,20,16),
-  new THREE.MeshStandardMaterial({color:0xe5edf2}));
- helmet.position.set(2,0,25);
- g.add(helmet);
-
- for(const a of [-1,1]){
-  for(const b of [-1,1]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(6,6,7,20),dark);
-   wheel.rotation.x=Math.PI/2;
-   wheel.position.set(b*18,a*15,6);
-   g.add(wheel);
-  }
- }
- threeScene.add(g);
- return g;
-}
-
-function show3DKart(id,px,py,size,color){
- if(!kart3D[id])kart3D[id]=make3DKart(color);
- const k=kart3D[id];
- k.position.set(px-W/2,H/2-py,0);
- k.scale.setScalar(size);
- k.visible=true;
-}
-
-threeScene.add(new THREE.AmbientLight(0xffffff,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(-30,60,100);
-threeScene.add(sun);
-
-addEventListener('resize',()=>{
- threeCamera.left=-W/2;
- threeCamera.right=W/2;
- threeCamera.top=H/2;
- threeCamera.bottom=-H/2;
- threeCamera.updateProjectionMatrix();
- threeRenderer.setSize(W,H);
-});
- const dark=new THREE.MeshStandardMaterial({color:0x171b20,roughness:.8});
- const metal=new THREE.MeshStandardMaterial({color:0x9da8ad,metalness:.8,roughness:.25});
- const body=new THREE.Mesh(new THREE.BoxGeometry(48,25,9),paint);
- body.position.z=7;g.add(body);
- const nose=new THREE.Mesh(new THREE.BoxGeometry(19,13,6),paint);
- nose.position.set(27,0,8);g.add(nose);
- const seat=new THREE.Mesh(new THREE.BoxGeometry(15,17,13),dark);
- seat.position.set(-3,0,14);g.add(seat);
- const helmet=new THREE.Mesh(new THREE.SphereGeometry(7,20,16),
-  new THREE.MeshStandardMaterial({color:0xe5edf2,metalness:.2,roughness:.25}));
- helmet.position.set(2,0,25);g.add(helmet);
- for(const a of [-1,1]){
-  for(const b of [-1,1]){
-   const wheel=new THREE.Mesh(new THREE.CylinderGeometry(6,6,7,20),dark);
-   wheel.rotation.x=Math.PI/2;
-   wheel.position.set(b*18,a*15,6);g.add(wheel);
-   const hub=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,7.5,16),metal);
-   hub.rotation.x=Math.PI/2;
-   hub.position.copy(wheel.position);g.add(hub);
-  
+const kart3D=[]
  
- g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
- threeScene.add(g);
- return g;
+     
 
-function show3DKart(id,px,py,size,color){
- if(!kart3D[id])kart3D[id]=make3DKart(color);
- const k=kart3D[id];
- k.position.set(px-W/2,H/2-py,0);
- k.scale.setScalar(size);
- k.rotation.z=0;
- k.visible=true;
 
-threeScene.add(new THREE.AmbientLight(0xffffff,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(-30,60,100);
-threeScene.add(sun);
-addEventListener('resize',()=>{
- threeCamera.left=-W/2;
- threeCamera.right=W/2;
- threeCamera.top=H/2;
- threeCamera.bottom=-H/2;
- threeCamera.updateProjectionMatrix();
- threeRenderer.setSize(W,H);
 
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     
+
+
+
+
 function reset(){t=0;distance=0;lap=1;roadOffset=0;curve=0;player={steer:0,speed:0,lateral:0,drift:0,boost:0};traffic=[];let n=+ $('rivals').value;for(let i=0;i<n;i++)traffic.push({z:0.13+i*.13,lane:(i%2?-.42:.42),speed:.54+Math.random()*.17,color:['#ed424e','#3999e8','#ffcf3d','#a77aff','#45c99b','#ff8b42','#eee'][i],phase:Math.random()*8});particles=[];done=false;paused=false}
 function polygon(points,fill,stroke=null,lw=1){x.beginPath();points.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fillStyle=fill;x.fill();if(stroke){x.strokeStyle=stroke;x.lineWidth=lw;x.stroke()}}
 function gradient(y1,y2,a,b){let g=x.createLinearGradient(0,y1,0,y2);g.addColorStop(0,a);g.addColorStop(1,b);return g}
